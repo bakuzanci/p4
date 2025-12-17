@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryuuma Van Ashvyr</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  background:#000;
+  color:#ffd700;
+  overflow-x:hidden;
+}.container{ max-width:480px; margin:auto; padding:20px 12px 60px; position:relative; }
+
+/* PARTICLE */ .particle{ position:absolute; width:4px; height:4px; background:gold; border-radius:50%; opacity:.7; animation:float 8s linear infinite; } @keyframes float{ from{transform:translateY(0)} to{transform:translateY(-120vh)} }
+
+/* HEADER */ .header{ text-align:center; margin-bottom:15px; } .header h1{ font-size:22px; letter-spacing:2px; text-shadow:0 0 15px gold; }
+
+/* MUSIC */ .music-btn{ position:fixed; top:12px; right:12px; background:#ffd700; color:#000; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; z-index:99; } .music-label{ position:fixed; top:58px; right:6px; font-size:10px; }
+
+/* PROFILE */ .profile{ text-align:center; margin:25px 0 10px; } .profile img{ width:140px; height:140px; border-radius:50%; border:4px solid gold; box-shadow:0 0 25px gold; } .profile h2{ margin-top:12px; font-size:18px; }
+
+/* DANA */ .dana-box{ margin:18px auto; padding:12px; max-width:320px; border:2px solid gold; border-radius:14px; box-shadow:0 0 20px rgba(255,215,0,.8); text-align:center; } .dana-box button{ margin-top:8px; padding:6px 14px; border:none; background:gold; border-radius:8px; }
+
+/* QRIS */ .qris{ margin:18px auto; width:150px; } .qris img{ width:100%; border-radius:12px; box-shadow:0 0 20px gold; }
+
+/* BANNER */ .banner{ margin:25px auto; } .banner img{ width:100%; border-radius:16px; border:3px solid gold; }
+
+/* FOOTER */ .footer{ margin-top:25px; font-size:12px; line-height:1.6; } </style>
+
+</head>
+<body><!-- MUSIC --><div class="music-btn">🎵</div>
+<div class="music-label">TAP MUSIC</div>
+<audio id="bg-music" loop>
+  <source src="https://files.catbox.moe/u4ui3m.mp3" type="audio/mpeg">
+</audio><div class="container">  <div class="header">
+    <h1>RYUUMA VAN ASHVYR</h1>
+  </div>  <!-- PROFILE -->  <div class="profile">
+    <a href="https://wa.me/6287831482814" target="_blank">
+      <img src="https://i.imgur.com/8ZQZ4Qp.png" alt="profile">
+    </a>
+    <h2>RYUUMA VAN ASHVYR</h2>
+  </div>  <!-- DANA -->  <div class="dana-box">
+    <div>DANA : 085706645429</div>
+    <button onclick="navigator.clipboard.writeText('085706645429')">SALIN</button>
+  </div>  <!-- QRIS -->  <div class="qris">
+    <a href="https://wa.me/p/32786285757682891/6287831482814" target="_blank">
+      <img src="https://i.imgur.com/qJ4Z1ZL.png" alt="qris">
+    </a>
+  </div>  <!-- BANNER 9:16 -->  <div class="banner">
+    <a href="https://wa.me/6287831482814" target="_blank">
+      <img src="https://i.imgur.com/4M34hi2.png" alt="banner">
+    </a>
+  </div>  <!-- FOOTER -->  <div class="footer">
+    ⚡ DIPERKUAT OLEH RYUUMA VAN ASHVYR ⚡
+  </div></div><script>
+// MUSIC FIX ANDROID
+const music=document.getElementById('bg-music');
+let isPlaying=false;
+document.querySelector('.music-btn').onclick=()=>{
+  if(isPlaying){music.pause()}else{music.play()}
+  isPlaying=!isPlaying;
+};
+
+// PARTICLES
+for(let i=0;i<30;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.top=Math.random()*100+'%';
+  p.style.animationDuration=(5+Math.random()*6)+'s';
+  document.body.appendChild(p);
+}
+</script></body>
+</html>
